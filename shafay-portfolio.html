@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Shafay — Lead Generation & Business Development</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f5f2ec;
+    --accent: #c8f04a;
+    --accent-dark: #9bbe1a;
+    --muted: #6b6b6b;
+    --border: #d8d4cc;
+    --card: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(245,242,236,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 17px; letter-spacing: -0.5px;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; color: var(--muted);
+    text-decoration: none; letter-spacing: 0.02em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink); color: var(--accent);
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 13px; padding: 10px 22px; border-radius: 2px;
+    text-decoration: none; letter-spacing: 0.04em;
+    transition: background .2s;
+  }
+  .nav-cta:hover { background: #2a2a2a; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 120px 48px 80px;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -80px;
+    width: 540px; height: 540px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.18;
+    filter: blur(80px);
+    z-index: 0;
+  }
+  .hero-left { position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--ink); color: var(--accent);
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 7px 14px; border-radius: 2px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag::before {
+    content: '●'; font-size: 8px; animation: pulse 1.5s ease infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(44px, 5.5vw, 72px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  h1 em {
+    font-style: normal;
+    -webkit-text-stroke: 2px var(--ink);
+    color: transparent;
+  }
+  .hero-desc {
+    font-size: 17px; font-weight: 300; line-height: 1.7;
+    color: #444; max-width: 440px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--ink); color: var(--accent);
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 14px; padding: 14px 32px; border-radius: 2px;
+    text-decoration: none; letter-spacing: 0.04em;
+    transition: transform .2s, background .2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); background: #1a1a1a; }
+  .btn-secondary {
+    border: 1.5px solid var(--border); color: var(--ink);
+    font-family: 'Syne', sans-serif; font-weight: 600;
+    font-size: 14px; padding: 13px 28px; border-radius: 2px;
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-secondary:hover { border-color: var(--ink); background: #f0ece4; }
+
+  /* hero right — stat grid */
+  .hero-right {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 24px;
+    position: relative; overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+  .stat-card.accent { background: var(--ink); border-color: var(--ink); }
+  .stat-card.accent .stat-num, .stat-card.accent .stat-label { color: var(--accent); }
+  .stat-card.accent .stat-desc { color: rgba(200,240,74,0.6); }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 40px; font-weight: 800; line-height: 1;
+    margin-bottom: 6px; letter-spacing: -1px;
+  }
+  .stat-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 8px;
+    color: var(--muted);
+  }
+  .stat-card.accent .stat-label { color: rgba(200,240,74,0.7); }
+  .stat-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 96px 48px; }
+  .section-tag {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-tag::after { content:''; flex: 1; height: 1px; background: var(--border); max-width: 60px; }
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800; letter-spacing: -1.5px;
+    line-height: 1.1; margin-bottom: 16px;
+  }
+  .section-sub { font-size: 16px; color: var(--muted); font-weight: 300; max-width: 520px; line-height: 1.7; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--ink); color: white; }
+  #services .section-tag { color: rgba(200,240,74,0.6); }
+  #services .section-tag::after { background: rgba(200,240,74,0.2); }
+  #services h2 { color: var(--accent); }
+  #services .section-sub { color: rgba(255,255,255,0.55); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px; margin-top: 56px;
+    border: 2px solid rgba(200,240,74,0.15);
+    border-radius: 6px; overflow: hidden;
+  }
+  .service-item {
+    padding: 40px 36px;
+    background: #161616;
+    transition: background .25s;
+    cursor: default;
+  }
+  .service-item:hover { background: #1e1e1e; }
+  .service-num {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 11px; letter-spacing: 0.1em; color: var(--accent);
+    margin-bottom: 20px; opacity: 0.7;
+  }
+  .service-title {
+    font-family: 'Syne', sans-serif; font-size: 20px;
+    font-weight: 700; color: white; margin-bottom: 12px;
+  }
+  .service-desc { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; margin-bottom: 20px; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.06em;
+    padding: 4px 10px; border-radius: 2px;
+    background: rgba(200,240,74,0.08); color: rgba(200,240,74,0.7);
+    border: 1px solid rgba(200,240,74,0.15);
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--paper); }
+  .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 56px; }
+  .exp-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 6px; padding: 32px;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .exp-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.07); }
+  .exp-card.featured {
+    grid-column: 1 / -1;
+    background: var(--ink); color: white;
+    border-color: var(--ink);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center;
+  }
+  .exp-company {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 22px; margin-bottom: 6px; letter-spacing: -0.5px;
+  }
+  .exp-card.featured .exp-company { color: var(--accent); }
+  .exp-role { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-weight: 500; }
+  .exp-card.featured .exp-role { color: rgba(200,240,74,0.55); }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 14px; color: #444; line-height: 1.6;
+    padding: 6px 0; border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .exp-card.featured .exp-bullets li { color: rgba(255,255,255,0.75); border-bottom-color: rgba(255,255,255,0.1); }
+  .exp-bullets li::before { content: '→'; font-size: 12px; color: var(--accent-dark); margin-top: 2px; flex-shrink: 0; }
+  .exp-card.featured .exp-bullets li::before { color: var(--accent); }
+  .exp-side-label {
+    font-family: 'Syne', sans-serif; font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(200,240,74,0.45); margin-bottom: 12px;
+  }
+  .exp-highlight-text {
+    font-family: 'Syne', sans-serif; font-size: 28px;
+    font-weight: 800; color: var(--accent);
+    line-height: 1.2; letter-spacing: -0.5px;
+  }
+  .exp-highlight-sub { font-size: 13px; color: rgba(255,255,255,0.45); margin-top: 8px; line-height: 1.6; }
+
+  /* ── NICHES ── */
+  #niches { background: #f0ece2; }
+  .niches-list {
+    display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px;
+  }
+  .niche-pill {
+    font-family: 'Syne', sans-serif; font-weight: 600;
+    font-size: 14px; padding: 12px 22px; border-radius: 2px;
+    border: 1.5px solid var(--border); background: white;
+    transition: all .2s; cursor: default;
+  }
+  .niche-pill:hover {
+    background: var(--ink); color: var(--accent);
+    border-color: var(--ink); transform: translateY(-2px);
+  }
+  .niche-pill.dark { background: var(--ink); color: var(--accent); border-color: var(--ink); }
+
+  /* ── TOOLS ── */
+  #tools { background: white; }
+  .tools-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px; margin-top: 48px;
+  }
+  .tool-item {
+    border: 1px solid var(--border); border-radius: 4px;
+    padding: 20px; text-align: center;
+    transition: all .2s;
+  }
+  .tool-item:hover { border-color: var(--ink); background: var(--paper); }
+  .tool-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .tool-cat { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--ink); color: white;
+    text-align: center; padding: 100px 48px;
+  }
+  #contact h2 { color: var(--accent); margin-bottom: 16px; }
+  #contact .section-sub { color: rgba(255,255,255,0.5); margin: 0 auto 48px; }
+  .contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px;
+    letter-spacing: 0.06em; padding: 14px 32px; border-radius: 2px;
+    text-decoration: none; transition: all .2s;
+  }
+  .contact-link.primary {
+    background: var(--accent); color: var(--ink);
+  }
+  .contact-link.primary:hover { background: #d4f55a; transform: translateY(-2px); }
+  .contact-link.outline {
+    border: 1.5px solid rgba(200,240,74,0.3); color: var(--accent);
+  }
+  .contact-link.outline:hover { border-color: var(--accent); background: rgba(200,240,74,0.05); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080808; color: rgba(255,255,255,0.3);
+    text-align: center; padding: 24px 48px;
+    font-size: 12px; letter-spacing: 0.04em;
+  }
+  footer span { color: var(--accent); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-right { grid-template-columns: 1fr 1fr; }
+    section { padding: 64px 24px; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .exp-card.featured { grid-column: auto; grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">M. Shafay</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#niches">Niches</a></li>
+    <li><a href="#tools">Tools</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Let's Work →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Available for Freelance Projects</div>
+    <h1>Lead Gen &<br><em>Business</em><br>Growth.</h1>
+    <p class="hero-desc">I help businesses find their ideal clients — building targeted prospect lists, researching influencers, and creating growth pipelines across the US, UK, and global markets.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Start a Project →</a>
+      <a href="#experience" class="btn-secondary">View Experience</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card accent">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Years</div>
+      <div class="stat-desc">Professional lead generation & BD experience</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Industries</div>
+      <div class="stat-desc">SaaS, Real Estate, Retail, Digital Services & more</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">US</div>
+      <div class="stat-label">& UK Focus</div>
+      <div class="stat-desc">Deep experience with North American & European markets</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Remote Ready</div>
+      <div class="stat-desc">Fully async workflows — deliver on time, every time</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag">What I Do</div>
+  <h2>Core Services</h2>
+  <p class="section-sub">Targeted research and outreach solutions that fill your pipeline with real, qualified prospects.</p>
+  <div class="services-grid">
+    <div class="service-item reveal">
+      <div class="service-num">01</div>
+      <div class="service-title">Lead Generation</div>
+      <div class="service-desc">Building precise, verified prospect lists tailored to your ideal customer profile — by industry, company size, location, or role.</div>
+      <div class="service-tags">
+        <span class="tag">Prospect Lists</span>
+        <span class="tag">Email Finding</span>
+        <span class="tag">LinkedIn Research</span>
+        <span class="tag">Data Enrichment</span>
+      </div>
+    </div>
+    <div class="service-item reveal">
+      <div class="service-num">02</div>
+      <div class="service-title">Influencer Research</div>
+      <div class="service-desc">Finding the right creators for your brand — niche-specific influencer discovery, audience analysis, and curated outreach lists.</div>
+      <div class="service-tags">
+        <span class="tag">Creator Research</span>
+        <span class="tag">Niche Targeting</span>
+        <span class="tag">Contact Lists</span>
+        <span class="tag">US Market</span>
+      </div>
+    </div>
+    <div class="service-item reveal">
+      <div class="service-num">03</div>
+      <div class="service-title">Business Development Research</div>
+      <div class="service-desc">Identifying partnership opportunities, potential clients, and market entry points for companies expanding into new territories.</div>
+      <div class="service-tags">
+        <span class="tag">Market Research</span>
+        <span class="tag">Partnership Leads</span>
+        <span class="tag">Competitive Intel</span>
+        <span class="tag">US/UK Markets</span>
+      </div>
+    </div>
+    <div class="service-item reveal">
+      <div class="service-num">04</div>
+      <div class="service-title">Brand & Retail Prospecting</div>
+      <div class="service-desc">Locating small, emerging, or newly launched brands in specific retail categories — perfect for distributors, agencies, and platforms.</div>
+      <div class="service-tags">
+        <span class="tag">Brand Discovery</span>
+        <span class="tag">Grocery/Retail</span>
+        <span class="tag">Emerging Brands</span>
+        <span class="tag">DTC Research</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag">Track Record</div>
+  <h2>Work Experience</h2>
+  <p class="section-sub">Real-world projects across agencies, digital services companies, and multi-market environments.</p>
+  <div class="exp-grid">
+
+    <div class="exp-card featured reveal">
+      <div>
+        <div class="exp-company">Prodigy Solutions</div>
+        <div class="exp-role">Lead Generation Specialist — Karachi, PK (US Client Delivery)</div>
+        <ul class="exp-bullets">
+          <li>Executed lead generation projects for TLK Fusion, a US-based marketing agency</li>
+          <li>Researched and built influencer lists for branding campaigns targeting the US market</li>
+          <li>Identified and compiled lists of emerging grocery & CPG brands newly launched in the US</li>
+          <li>Delivered market research across multiple verticals under tight turnaround times</li>
+        </ul>
+      </div>
+      <div>
+        <div class="exp-side-label">Key Highlight</div>
+        <div class="exp-highlight-text">US Market<br>Delivery</div>
+        <div class="exp-highlight-sub">End-to-end research projects for an American marketing agency — influencers, brands, and prospects across US retail categories.</div>
+      </div>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-company">UK/US Digital Services Co.</div>
+      <div class="exp-role">Business Development Researcher — Islamabad, PK</div>
+      <ul class="exp-bullets">
+        <li>Prospected potential clients for digital service offerings in UK and US markets</li>
+        <li>Researched decision-makers and mapped company structures for outreach</li>
+        <li>Supported business development pipeline with qualified lead lists</li>
+      </ul>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-company">Freelance Projects</div>
+      <div class="exp-role">Lead Generation Across Multiple Niches</div>
+      <ul class="exp-bullets">
+        <li>Real Estate lead research — buyers, sellers, and investor profiles</li>
+        <li>SaaS prospect lists — targeting SMBs and mid-market companies</li>
+        <li>Multi-niche lead generation with customized ICP targeting</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- NICHES -->
+<section id="niches">
+  <div class="section-tag">Industries</div>
+  <h2>Niches I Work In</h2>
+  <p class="section-sub">Experienced across a wide range of markets — each with its own research strategies and data sources.</p>
+  <div class="niches-list">
+    <div class="niche-pill dark">SaaS & Tech</div>
+    <div class="niche-pill">Real Estate</div>
+    <div class="niche-pill">Digital Marketing</div>
+    <div class="niche-pill">Influencer / Creator Economy</div>
+    <div class="niche-pill">Grocery & CPG Brands</div>
+    <div class="niche-pill">E-commerce</div>
+    <div class="niche-pill">Digital Services Agencies</div>
+    <div class="niche-pill">B2B General</div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-tag">Tech Stack</div>
+  <h2>Tools I Use</h2>
+  <p class="section-sub">Industry-standard tools for research, enrichment, and outreach management.</p>
+  <div class="tools-grid">
+    <div class="tool-item reveal"><div class="tool-name">Apollo.io</div><div class="tool-cat">Prospecting</div></div>
+    <div class="tool-item reveal"><div class="tool-name">LinkedIn</div><div class="tool-cat">Research</div></div>
+    <div class="tool-item reveal"><div class="tool-name">Hunter.io</div><div class="tool-cat">Email Finding</div></div>
+    <div class="tool-item reveal"><div class="tool-name">Google Sheets</div><div class="tool-cat">Data Management</div></div>
+    <div class="tool-item reveal"><div class="tool-name">Sales Navigator</div><div class="tool-cat">LinkedIn Pro</div></div>
+    <div class="tool-item reveal"><div class="tool-name">Crunchbase</div><div class="tool-cat">Company Research</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag" style="justify-content:center; color:rgba(200,240,74,0.5)">Get In Touch</div>
+  <h2>Ready to Fill<br>Your Pipeline?</h2>
+  <p class="section-sub">Whether you need a targeted prospect list, influencer research, or ongoing BD support — let's talk about your project.</p>
+  <div class="contact-links">
+    <a href="mailto:mshafayhasin@gmail.com" class="contact-link primary">Email Me →</a>
+    <a href="www.linkedin.com/in/muhammad-shafay-925a192a6" class="contact-link outline">LinkedIn Profile</a>
+    <a href="https://upwork.com" class="contact-link outline">Upwork Profile</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <span>Muhammad Shafay</span> · Lead Generation & Business Development Specialist</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
